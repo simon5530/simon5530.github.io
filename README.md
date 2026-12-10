@@ -22,11 +22,12 @@ retained in `/gog/`, with local CSS, personal-site navigation and a short
 implementation/upstream distinction added. No original resume PDF or slide deck
 is included.
 
-Website publication is approved. Google OAuth branding is a separate service-side
-change: the previously recorded homepage is the root URL; the intended new
-application homepage is https://simon5530.github.io/gog/. Its Google-side update
-and readback remain unverified; moving HTML does not update Google metadata. Keep the ownership meta tag at root and retain `/privacy/` and
-`/terms/`. These root policies describe Gog, not consulting or RallyPaw.
+Website publication is approved. On 2026-12-10, the Google Auth Platform Branding
+application homepage was saved as https://simon5530.github.io/gog/ and confirmed
+after reloading the console. The application name, privacy policy URL and terms
+URL were unchanged. This confirms the saved URL, not brand/scope verification or
+a separate published-brand version. Keep the ownership meta tag at root and
+retain `/privacy/` and `/terms/`. These root policies describe Gog, not consulting or RallyPaw.
 
 ## Previous Gog site and publication context
 
@@ -45,8 +46,9 @@ backend, OAuth callback endpoint, account data, OAuth client files or tokens.
 - GitHub Pages source: `main` branch, `/` directory, HTTPS.
 - `verify_site.py`: dependency-free local checks; run `python3 verify_site.py`.
 
-The intended Gog branding URLs are `/gog/`, `/privacy/` and `/terms/` on the
-above origin. Google-side homepage migration remains unverified. Google OAuth branding has accepted and saved the authorized domain
+The saved Gog branding URLs are `/gog/`, `/privacy/` and `/terms/` on the above
+origin (console reload readback 2026-12-10). Google OAuth branding has previously
+accepted and saved the authorized domain
 `simon5530.github.io`. Google Search Console has verified this site's ownership
 using its issued HTML meta tag. Keep that public meta tag in the homepage after
 verification; it is an ownership proof, not an OAuth secret.

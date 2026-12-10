@@ -1,6 +1,6 @@
 # Portfolio acceptance
 
-Status: owner approved website publication and the repository description on 2026-12-10. Google OAuth branding migration remains separate and unverified. Local checks below do not by themselves prove deployment.
+Status: owner approved website publication and the repository description on 2026-12-10. Portfolio commit 8e804976003eb1782d1fe8dca3c5110dd292c29c was pushed to main and GitHub Pages reported built. HTTPS checks confirmed exact local bytes for all 12 HTML pages and both new stylesheets. Repository description was updated and read back. Google Auth Platform application homepage was saved as /gog/ and persisted after a console reload; brand/scope verification and any separate published-brand status are not established by that save.
 
 ## Implemented
 - Personal homepage at /; not a redirect. Clear Gog, root policy and RallyPaw links.
@@ -22,9 +22,9 @@ Status: owner approved website publication and the repository description on 202
 - Homepage resource observation showed only local CSS and a local favicon request; no third-party resource requests.
 
 ## Limits and review still required
-Self-review, not independent visual or accessibility certification. No exhaustive keyboard/screen-reader test, real-device test, full print-pagination review, legal review, original resume/slide verification or live-site checks. Browser screenshots are separate native checks, not the Hallmark upstream render suite; upstream helpers were not run because the skill execution gate does not permit general host execution. No aggregate Hallmark gate count is claimed. Some mobile document text is necessarily dense; review on an actual phone before approval.
+Self-review, not independent visual or accessibility certification. No exhaustive keyboard/screen-reader test, real-device test, full print-pagination review, legal review or independent original resume/slide verification. Browser screenshots are separate native checks, not the Hallmark upstream render suite; upstream helpers were not run because the skill execution gate does not permit general host execution. No aggregate Hallmark gate count is claimed. Some mobile document text is necessarily dense; review on an actual phone before approval.
 
 Design is Hallmark Editorial adapted to navy/ivory/sage and privacy-preserving local Chinese font stacks. Retained Gog/policy design is deliberately outside the portfolio restyle. Layout/typography exceptions and source boundaries are recorded in DESIGN.md.
 
 ## Recommended preview
-Serve this directory from a loopback HTTP server, then review /, /resume/, /talks/ai-enterprise/, /gog/, /privacy/, /terms/ and both RallyPaw language trees. Check 390px and 1280px layouts, keyboard focus, contact links without sending email, and A4 print preview of the complete resume. Public wording and publication were approved on 2026-12-10. Google branding homepage migration requires separate service-side readback.
+Serve this directory from a loopback HTTP server, then review /, /resume/, /talks/ai-enterprise/, /gog/, /privacy/, /terms/ and both RallyPaw language trees. Check 390px and 1280px layouts, keyboard focus, contact links without sending email, and A4 print preview of the complete resume. Public wording and publication were approved on 2026-12-10. Google branding homepage migration has a separate console reload readback. No scopes, OAuth clients, redirect URIs or audience settings were changed.
