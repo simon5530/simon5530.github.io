@@ -1,4 +1,117 @@
-# Portfolio acceptance
+# Bilingual portfolio acceptance: publication approved
+
+## Current status (2026-12-10)
+The requester explicitly approved publication of this revision on 2026-12-10
+after receiving bilingual desktop/mobile previews. Pre-publication work did not
+change remote metadata, auth/config or services, install dependencies or expose
+original attachments. Native browser/loopback preview is recorded below. Older
+deployment evidence remains historical and does not verify this revision.
+
+## Implemented and source-reviewed
+- Traditional Chinese default / and English /en/ for homepage, resume, talk,
+  Gog app information and Carbon Accounting Review case.
+- Each of the 10 translated pages has a self canonical, reciprocal zh-Hant/en
+  alternate links, Chinese x-default and a real navigable counterpart link.
+- Hero names sustainability transformation and AI transformation with equal
+  typographic weight. Source-level hero checkpoint completed before sections:
+  one lead sentence and two real links; both rendered folds subsequently checked.
+- Carbon Accounting Review is the first case after the hero, not a speculative
+  AI result. Date-labelled 400+ downloads links to ClawHub; parent’s public API
+  observation was 419 on 2026-12-10. No 500+ claim or user/customer inference.
+- Updated resume dates, responsibilities, credentials and training limitations.
+  No assurance-issuance claim, original PDF or certificate numbers.
+- Chinese talk main retained except the exact author byline; method and proposed
+  30-day pilot retained. Chinese Gog main retained byte-for-byte; only shell/SEO
+  and navigation changed. English policies are not invented: nav labels Chinese.
+- LinkedIn in portfolio navigation/contact/resume; exact names; existing public
+  project links, anchor IDs, iOS app creation and white toy poodle retained.
+- Existing navy/ivory/sage tokens and passive local-asset model preserved.
+
+## Current local test results
+- python3 verify_site.py: PASS for all 18 HTML pages; links, anchors, headings,
+  passive resources, ownership meta, CSS resolution/cycles, declared contrast
+  pairs, focus/reduced-motion/mobile/print source guards, no credential/PDF/slide
+  artifacts, and exact root policy/style hashes. Test file unchanged.
+- python3 verify_rallypaw.py: PASS for six original pages and its source checks;
+  test file unchanged.
+- git diff --check: PASS.
+- Additional bounded source comparison: PASS for all 10 pages’ canonical,
+  hreflang, x-default and static counterpart links; all original IDs and anchor
+  destinations retained across four existing edited HTML pages; 14 protected
+  files byte-identical against HEAD (RallyPaw, legal/style and both validators);
+  Gog main byte-identical; talk main unchanged except exact byline; palette and
+  font role values retained. An initial comparison found the talk self-link
+  missing from its new shell; it was restored and the full comparison passed.
+- Build: not applicable; dependency-free static HTML/CSS.
+
+## Parent source acceptance (2026-12-10)
+Parent read all ten translated pages and the changed CSS/design documentation.
+Corrected the English talk title to the full supplied English name. Added
+verify_bilingual.py without changing either original validator; its checks PASS
+for all ten pages, exact credential wording/years, dated download wording,
+retained IDs/anchors, unchanged Gog main/talk facts and 14 protected files
+against published baseline 7c63b478b79b2b9f29e0f09327534336a79be6c4.
+Parent also compared protected file SHA-256 values with the pre-edit manifest.
+Privacy checks are bounded source guards and manual review, not a universal
+sensitive-data or legal certification.
+
+## Native rendered and interaction acceptance (2026-12-10)
+The operator created site-preview-20261210; native profile readback verified
+its dedicated managed route on port 18802, with no cookie import. Browser start
+reported headless Chromium, its own data directory and noSandbox=false. This
+supersedes the earlier profile-creation blocker. No authenticated personal
+profile, direct CDP, upstream renderer or permission/config change was used.
+A loopback-only server served a snapshot of public HTML/CSS/PNG assets, not
+Git, original attachments or private workspace files.
+
+- All 36 native DOM observations found no horizontally overflowing elements:
+  both homepages at 320/390/768/1280/1440/1920px; the other eight pages at
+  320/390/1280px. At 1280x800, primary action bottoms are y=454.44 (zh) and
+  y=496.59 (en), with headline and lead visible. Wide containers stay capped.
+- Self-reviewed both desktop homepage folds, both 1440 full-page compositions,
+  both 1920 folds and readable 390px homepage viewports (hero, practice, talk).
+  Self-reviewed phone folds for talk, Gog and carbon case in both languages.
+  No observed clipping in those images. No wholesale design/style changes made.
+- Clicked all five language-switch pairs in both directions. Correct matching
+  pages loaded. English policy links explicitly retain their Chinese label.
+- Both homepage skip links appear at top=16 with immediate 3px focus outline;
+  Enter moves to #main. An English continuation Tab reaches the main contact
+  action rather than returning to header links. Ten sequential English hero/nav
+  links each displayed a visible 3px outline. No email was sent and no external
+  contact action was submitted. Browser page-error observation returned zero.
+- Native PDF preview: Chinese two pages, English three pages. Reviewed all five
+  original raster pages and the two changed English pages after repairing a
+  stranded role heading/date with print-only .resume h3 + p break-after:avoid.
+  No clipping or blank PDF pages observed; English third page has a short
+  projects section, not missing content. All three validators and diff--check
+  passed again after the print repair. The print repair does not affect screens.
+
+### Explicit remaining limits
+Native PDF files measure 612x792pt (Letter), despite CSS @page size:A4.
+The supported browser pdf tool/CLI exposes no paper-size setting. These are
+Letter print previews, NOT evidence of A4 pagination. Actual A4 pagination
+remains unverified; no custom CDP/renderer workaround was used. This is a print
+coverage limit, not a blocker to reviewing the static website for publication.
+No real-device, exhaustive keyboard/screen-reader, legal or fresh-context
+visual certification is claimed. This is parent visual self-review, not the
+upstream Hallmark automated suite; no aggregate gate counts are claimed.
+Gog and root policy styling intentionally remain outside the portfolio restyle.
+
+Local evidence (outside the publish tree):
+.validation/site-dual-profession-20261210/{rendered-layout-summary.json,
+home-screenshots.json,phone-viewports.json,document-phone-folds.json,
+interaction-checks.json,tab-traversal.json,final-print-review.json}.
+The full-detail layout store attempt hit the session store quota after all 36
+observations completed; the summary records their observed results honestly.
+Final publication approval was received on 2026-12-10; deploy the reviewed
+revision through the existing main-branch Pages source, then verify the exact
+remote commit, Pages build and public HTTPS asset bytes separately.
+
+---
+## Historical acceptance, superseded for current draft
+The following records the previous exact payload only, not this revision.
+
+# Previous portfolio acceptance
 
 Status: owner approved website publication and the repository description on 2026-12-10. Portfolio commit 8e804976003eb1782d1fe8dca3c5110dd292c29c was pushed to main and GitHub Pages reported built. HTTPS checks confirmed exact local bytes for all 12 HTML pages and both new stylesheets. Repository description was updated and read back. Google Auth Platform application homepage was saved as /gog/ and persisted after a console reload; brand/scope verification and any separate published-brand status are not established by that save.
 

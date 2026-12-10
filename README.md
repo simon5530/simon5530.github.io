@@ -1,11 +1,15 @@
 # Simon Huang personal portfolio and app information
 
-## Personal portfolio (approved 2026-12-10)
+## Bilingual portfolio: publication approved (2026-12-10)
 
-The site contains a personal consulting portfolio at `/`, the original
-Gog app information at `/gog/`, a printable web resume at `/resume/`, and a
-lightweight talk brief at `/talks/ai-enterprise/`. The owner approved publication
-of this content and the repository description on 2026-12-10.
+The bilingual site pairs Traditional Chinese (default `/`) and English (`/en/`)
+for the homepage, printable resume, talk brief, Gog app information and a focused
+Carbon Accounting Review project page. The revised portfolio gives sustainability
+transformation and AI transformation equal prominence. It uses static language
+links, self canonicals, reciprocal hreflang and Chinese x-default URLs.
+The requester approved publication of this revised content on 2026-12-10 after
+reviewing bilingual desktop and mobile previews. Earlier publication records
+below remain historical evidence for the previous payload only.
 `portfolio.css` is the new system; `style.css` and the root policies remain
 unchanged. RallyPaw is a separate, unchanged subsite linked from the portfolio.
 
@@ -22,12 +26,67 @@ retained in `/gog/`, with local CSS, personal-site navigation and a short
 implementation/upstream distinction added. No original resume PDF or slide deck
 is included.
 
-Website publication is approved. On 2026-12-10, the Google Auth Platform Branding
+Historical service readback (not changed by this local draft): on 2026-12-10, the Google Auth Platform Branding
 application homepage was saved as https://simon5530.github.io/gog/ and confirmed
 after reloading the console. The application name, privacy policy URL and terms
 URL were unchanged. This confirms the saved URL, not brand/scope verification or
 a separate published-brand version. Keep the ownership meta tag at root and
 retain `/privacy/` and `/terms/`. These root policies describe Gog, not consulting or RallyPaw.
+
+
+## Bilingual route pairs
+
+| Traditional Chinese | English |
+| --- | --- |
+| / | /en/ |
+| /resume/ | /en/resume/ |
+| /talks/ai-enterprise/ | /en/talks/ai-enterprise/ |
+| /gog/ | /en/gog/ |
+| /work/carbon-accounting-review/ | /en/work/carbon-accounting-review/ |
+
+Root /privacy/ and /terms/ remain original Traditional Chinese policies, not
+translated by this draft. English navigation labels that language explicitly.
+All /rallypaw/ content and existing bilingual routes remain unchanged.
+LinkedIn: https://www.linkedin.com/in/shanglun-huang/ .
+
+### Biography and project corrections
+
+Use the owner-corrected experience/qualifications in the two web resumes:
+Deloitte Manager 2025–2026 and Senior Consultant 2024–2025 (Strategy, Risk &
+Transactions Sustainability); Qualcomm Engineer 2021–2024; NYCU Research
+Assistant 2019–2021. DNV ISO items are training certificates, not external-auditor
+certification. AWS Certified AI Practitioner is 2025, not 2026. No certificate
+numbers, phone, client names or original PDF/slides are included.
+
+Carbon Accounting Review is a real public text-review skill connecting GHG
+inventory/verification experience to evidence, unit and boundary checks. It is
+not a calculator, factor database, audit opinion or certification, and does not
+replace professional judgment. Parent-verified public ClawHub statistics were
+419 downloads as of 2026-12-10; public copy uses date-labelled 400+ downloads with
+a source link, not the unsupported 500+ figure. Downloads do not establish users,
+customers, review effectiveness or emissions reductions. Source:
+https://clawhub.ai/simon5530/skills/carbon-accounting-review .
+
+### Current verification boundary
+
+Both original validators and git diff --check pass locally. The additional
+`python3 verify_bilingual.py` passes for the ten bilingual pages and checks
+protected bytes against published baseline 7c63b478b79b2b9f29e0f09327534336a79be6c4.
+The operator subsequently created a dedicated managed preview profile. Native
+Chromium checks found no horizontal overflow in 36 page/width observations;
+bilingual homepage desktop/mobile screenshots were self-reviewed. All five
+static language-switch pairs loaded matching pages in both directions; bounded
+keyboard focus/skip tests passed. A print-only keep-with-next repair prevents
+a stranded role heading/date. Native resume PDF previews are Chinese two pages
+and English three pages, with all pages reviewed. The tool outputs Letter
+(612x792pt), not A4: actual A4 pagination remains explicitly unverified.
+No authenticated personal profile or unsupported renderer was used. See
+ACCEPTANCE.md for evidence, exact coverage and remaining review limits.
+No upstream Hallmark executable helpers were run and no aggregate gate counts
+are claimed. The earlier deployment/screenshots are not evidence for this draft.
+Pre-publication implementation did not change remote metadata, auth/config
+or services, install dependencies or expose original attachments. Publication
+of this approved revision uses the existing main-branch GitHub Pages source.
 
 ## Previous Gog site and publication context
 
