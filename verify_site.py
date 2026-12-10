@@ -69,9 +69,9 @@ for path in PAGES:
 
 home = (ROOT / "index.html").read_text()
 assert 'name="google-site-verification" content="vWptbs9TVGAVD5e8nt0rIMpBAvX0UxbCE4tjinkKYio"' in home
-for required in ("/gog/", "/privacy/", "/terms/", "/rallypaw/", "/resume/", "/talks/ai-enterprise/", "https://github.com/simon5530/applied-agent-systems"):
+for required in ("/gog/", "/privacy/", "/terms/", "/rallypaw/", "/resume/", "https://github.com/simon5530/applied-agent-systems"):
     assert required in home, required
-for path in [ROOT/"index.html", ROOT/"resume/index.html", ROOT/"talks/ai-enterprise/index.html"]:
+for path in [ROOT/"index.html", ROOT/"resume/index.html"]:
     t = path.read_text()
     assert set(re.findall(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}", t)) <= {"simon5530@gmail.com"}, path
     assert "agent-liaison" not in t.lower(), path

@@ -9,7 +9,7 @@ BASE = '7c63b478b79b2b9f29e0f09327534336a79be6c4'
 ORIGIN = 'https://simon5530.github.io'
 LINKEDIN = 'https://www.linkedin.com/in/shanglun-huang/'
 SKILL = 'https://clawhub.ai/simon5530/skills/carbon-accounting-review'
-ROUTES = ['', 'resume/', 'talks/ai-enterprise/', 'gog/', 'work/carbon-accounting-review/']
+ROUTES = ['', 'resume/', 'gog/', 'work/carbon-accounting-review/']
 class Page(HTMLParser):
     def __init__(self, raw):
         super().__init__()
@@ -76,23 +76,26 @@ for route in ['/', '/en/', '/work/carbon-accounting-review/', '/en/work/carbon-a
     print('PASS dated downloads and review-scope guards:', route)
 tracked = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', BASE], cwd=ROOT, text=True).splitlines()
 protected = [p for p in tracked if p.startswith('rallypaw/') or p in {
-    'privacy/index.html', 'terms/index.html', 'style.css', 'gog/style.css', 'verify_site.py', 'verify_rallypaw.py'}]
+    'privacy/index.html', 'terms/index.html', 'style.css', 'gog/style.css', 'verify_rallypaw.py'}]
 for path in protected:
     assert (ROOT / path).read_bytes() == old(path), path
 print(f'PASS {len(protected)} protected files byte-identical to published baseline')
 for path in tracked:
+    if path == 'talks/ai-enterprise/index.html':
+        assert not (ROOT / path).exists(), path
+        continue
     assert (ROOT / path).is_file(), f'Original file removed: {path}'
-for path in ['index.html', 'resume/index.html', 'talks/ai-enterprise/index.html', 'gog/index.html']:
+for path in ['index.html', 'resume/index.html', 'gog/index.html']:
     before, after = Page(old(path).decode()), Page((ROOT / path).read_text())
-    assert {a['id'] for _, a in before.tags if 'id' in a} <= {a['id'] for _, a in after.tags if 'id' in a}, path
+    assert {a['id'] for _, a in before.tags if 'id' in a} - ({'talk-title'} if path == 'index.html' else set()) <= {a['id'] for _, a in after.tags if 'id' in a}, path
     before_anchors = {a['href'] for a in before.attrs('a') if a.get('href', '').startswith('#')}
     after_anchors = {a['href'] for a in after.attrs('a') if a.get('href', '').startswith('#')}
     assert before_anchors <= after_anchors, path
 main = lambda text: re.search(r'<main\b[^>]*>.*?</main>', text, re.S).group()
 assert main(source('/gog/')) == main(old('gog/index.html').decode())
-talk_before = main(old('talks/ai-enterprise/index.html').decode()).replace(
-    '<p>Shang-Lun (Simon) Huang</p>', '<p>黃上倫 (Simon) <span lang="en">Shang-Lun (Simon) Huang</span></p>')
-assert main(source('/talks/ai-enterprise/')) == talk_before
+# Only the two obsolete talk requirements may differ in the original validator.
+expected_validator = old('verify_site.py').decode().replace(', "/talks/ai-enterprise/",', ',').replace(', ROOT/"talks/ai-enterprise/index.html"', '')
+assert (ROOT / 'verify_site.py').read_text() == expected_validator
 assert 'vWptbs9TVGAVD5e8nt0rIMpBAvX0UxbCE4tjinkKYio' in source('/')
-print('PASS original files/IDs/anchors, Gog main, talk facts and ownership meta retained')
+print('PASS remaining original files/IDs/anchors, Gog main and ownership meta retained; exact validator scope checked')
 print('SOURCE CHECKS ONLY; browser layout, interactions and print pagination remain separate.')

@@ -4,12 +4,15 @@
 - Status: publication explicitly approved on 2026-12-10 after bilingual preview review. Prior deployment evidence remains specific to its older payload. No auth/config/service changes or dependency installation.
 - Job: help teams assess Simon’s sustainability transformation and AI transformation experience equally, inspect a real cross-domain project, then contact him.
 - Direction: locked Hallmark Editorial, deal: manual. Preserve navy #172e3b, ivory #f6f5ef, sage #dbe3d5, existing role tokens and local system typography. Written theme read; theme picture selection not performed.
-- Composition: typographic Banner hero naming both disciplines; lead Carbon Accounting Review case immediately after; equal two-column practice spread; navy experience sheet; project index; sage talk feature; contact colophon. No ornamental imagery or fabricated product mockups.
+- Composition: typographic Banner hero naming both disciplines; lead Carbon Accounting Review case immediately after; equal two-column practice spread; navy experience sheet; project index; contact colophon. No ornamental imagery or fabricated product mockups.
 - Hero first: headline, one sentence and contact/case actions; source check before expanding remaining sections. Both rendered homepage folds were subsequently checked by the parent.
 - Chrome: edge-aligned name and plain navigation, visible LinkedIn, static counterpart language link. No JS, forms, external fonts/assets or analytics.
 - Languages: Traditional Chinese default /; English /en/. Each translated page has self canonical, reciprocal zh-Hant/en alternates and x-default to its Chinese counterpart. Legal policies remain original Chinese, explicitly labelled in English navigation.
 
-## File scope
+## Current scoped removal (2026-12-11)
+Remove both homepage talk features, both talk HTML pages and their resume/case links. No restyle or new copy. This request supersedes the prior no-deletion/talk-preservation restrictions only for those exact targets. Retain all CSS, app/legal files and other content. Adapt obsolete route assertions narrowly and add an exact-removal regression test.
+
+## Previous bilingual file scope (2026-12-10; superseded only as above)
 Edit index.html, resume/index.html, talks/ai-enterprise/index.html, gog/index.html, portfolio.css, DESIGN.md, ACCEPTANCE.md, README.md. Add en/index.html, en/resume/index.html, en/talks/ai-enterprise/index.html, en/gog/index.html, work/carbon-accounting-review/index.html and en/work/carbon-accounting-review/index.html. Delete nothing. Keep all RallyPaw bytes, root privacy/terms/style.css, gog/style.css, both original validators and root ownership meta unchanged.
 
 ## Evidence and factual boundaries

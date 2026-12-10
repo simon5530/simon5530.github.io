@@ -3,7 +3,7 @@
 ## Bilingual portfolio: publication approved (2026-12-10)
 
 The bilingual site pairs Traditional Chinese (default `/`) and English (`/en/`)
-for the homepage, printable resume, talk brief, Gog app information and a focused
+for the homepage, printable resume, Gog app information and a focused
 Carbon Accounting Review project page. The revised portfolio gives sustainability
 transformation and AI transformation equal prominence. It uses static language
 links, self canonicals, reciprocal hreflang and Chinese x-default URLs.
@@ -40,7 +40,6 @@ retain `/privacy/` and `/terms/`. These root policies describe Gog, not consulti
 | --- | --- |
 | / | /en/ |
 | /resume/ | /en/resume/ |
-| /talks/ai-enterprise/ | /en/talks/ai-enterprise/ |
 | /gog/ | /en/gog/ |
 | /work/carbon-accounting-review/ | /en/work/carbon-accounting-review/ |
 
@@ -67,7 +66,18 @@ a source link, not the unsupported 500+ figure. Downloads do not establish users
 customers, review effectiveness or emissions reductions. Source:
 https://clawhub.ai/simon5530/skills/carbon-accounting-review .
 
-### Current verification boundary
+### Scoped removal (2026-12-11)
+
+At the requester’s direction, remove the bilingual homepage talk feature and
+both talk pages. Remove their resume/case links too, with no redirects or replacement
+content. Other HTML, CSS, images and protected app/legal content stay unchanged
+except those six exact removal edits. Run `python3 verify_talk_removal.py` in
+addition to the three existing checks. The original site validator changes only
+its two obsolete talk requirements; the bilingual validator checks this exact
+adaptation and all remaining preservation/SEO/qualification guards. Previous
+10-page browser observations below apply to the earlier payload, not this removal.
+
+### Previous bilingual verification boundary (2026-12-10)
 
 Both original validators and git diff --check pass locally. The additional
 `python3 verify_bilingual.py` passes for the ten bilingual pages and checks

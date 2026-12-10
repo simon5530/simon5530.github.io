@@ -1,3 +1,22 @@
+# Scoped talk removal (2026-12-11)
+
+Requested: remove the homepage talk feature and its child page. Apply equally
+to Chinese and English; remove incoming resume/case links. Deleted routes
+should return 404, not redirect or retain an archived live page.
+
+Verification for this revision: run verify_site.py, verify_rallypaw.py,
+verify_bilingual.py and verify_talk_removal.py plus git diff --check. The new
+regression checks exact six-page removal edits and byte equality for every other
+published HTML/CSS/PNG asset against ea4228a. The site validator changes only
+two obsolete talk requirements; the bilingual validator enforces that exact diff.
+No CSS, RallyPaw, Gog, root legal, auth/config, or dependency changes.
+Deployment completion requires the exact Pages commit, HTTPS hashes for all
+remaining public assets and HTTP 404 for both removed routes.
+
+The records below describe earlier payloads; their rendered/print observations
+are historical and are not fresh visual certification of this removal revision.
+
+---
 # Bilingual portfolio acceptance: publication approved
 
 ## Current status (2026-12-10)
