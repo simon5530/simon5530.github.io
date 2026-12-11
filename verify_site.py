@@ -9,14 +9,18 @@ ROOT = Path(__file__).resolve().parent
 PAGES = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
 
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, allow_counter=False):
         super().__init__()
+        self.allow_counter = allow_counter; self.scripts = []
         self.links = []; self.ids = []; self.labels = []; self.h1_count = 0
         self.styles = []; self.resources = []; self.lang = None; self.meta = {}
         self.heading_levels = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        assert tag not in {"script", "iframe", "form", "input", "object", "embed"}, tag
+        assert tag not in {"iframe", "form", "input", "object", "embed"}, tag
+        if tag == "script":
+            assert self.allow_counter and a == {"src": "/portfolio-counter.js", "data-counter-site": "simon5530", "defer": None}, a
+            self.scripts.append(a)
         assert not any(k.startswith("on") for k in a), "inline handler"
         if tag == "html": self.lang = a.get("lang")
         if tag == "meta": self.meta[a.get("name", "")] = a.get("content", "")
@@ -31,7 +35,7 @@ class Page(HTMLParser):
         if tag == "img": assert all(k in a for k in ("alt", "width", "height"))
 
 def parse(path):
-    page = Page(); page.feed(path.read_text()); return page
+    page = Page(allow_counter=path in {ROOT/"index.html", ROOT/"en/index.html"}); page.feed(path.read_text()); return page
 
 def local_target(page_path, link):
     u = urlsplit(link)
@@ -45,6 +49,7 @@ def local_target(page_path, link):
 
 for path in PAGES:
     text = path.read_text(); page = parse(path)
+    assert len(page.scripts) == (1 if path in {ROOT/"index.html", ROOT/"en/index.html"} else 0), path
     assert page.lang in {"zh-Hant", "en"}, path
     assert page.h1_count == 1, path
     assert len(page.ids) == len(set(page.ids)), path

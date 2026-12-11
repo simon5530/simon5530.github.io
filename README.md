@@ -1,3 +1,27 @@
+# Shared homepage counter (2026-12-11)
+
+The requester approved GoatCounter and public aggregate counts. Only / and /en/
+load the local portfolio-counter.js and share /portfolio-home in simon5530.goatcounter.com.
+The start date is the deployment date, 2026-12-11; no historical traffic is imported.
+This is pageviews, not unique people. Public values may be cached up to four hours.
+GPC/DNT skip counting; preview hosts, frames and automated browsers make no requests.
+Only aggregate totals are public; the dashboard remains private. Sessions,
+referrers, user-agent, screen size, location, language and individual-hit storage
+are disabled in the provider settings. Requests omit cookies and referrers; no
+query strings, actual page title or screen data are sent. IP and connection
+metadata are still processed by GoatCounter; this is not zero-data collection.
+No raw account credentials or API keys are needed in the public repository.
+
+This narrowly supersedes the previous no-analytics/no-script constraint for the
+two homepages only. All app/legal pages and CSS remain unchanged. Source tests
+restrict the one local deferred script to those two routes and preserve all other
+checks. Run python3 verify_counter.py and node verify_counter.mjs in addition to
+the existing validators. Initial 404 JSON with count zero is an empty bucket,
+not a made-up zero; failures display unavailable. Browser/privacy blocking may
+undercount. Automated/mock verification creates no recorded views; any real-browser
+smoke-test visits are operational checks, not evidence of external audience.
+
+---
 # Simon Huang personal portfolio and app information
 
 ## Bilingual portfolio: publication approved (2026-12-10)

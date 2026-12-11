@@ -93,9 +93,8 @@ for path in ['index.html', 'resume/index.html', 'gog/index.html']:
     assert before_anchors <= after_anchors, path
 main = lambda text: re.search(r'<main\b[^>]*>.*?</main>', text, re.S).group()
 assert main(source('/gog/')) == main(old('gog/index.html').decode())
-# Only the two obsolete talk requirements may differ in the original validator.
-expected_validator = old('verify_site.py').decode().replace(', "/talks/ai-enterprise/",', ',').replace(', ROOT/"talks/ai-enterprise/index.html"', '')
-assert (ROOT / 'verify_site.py').read_text() == expected_validator
+# Exact authorized counter adaptation of the site validator is checked separately.
+subprocess.run(['python3', str(ROOT / 'verify_counter.py')], cwd=ROOT, check=True)
 assert 'vWptbs9TVGAVD5e8nt0rIMpBAvX0UxbCE4tjinkKYio' in source('/')
 print('PASS remaining original files/IDs/anchors, Gog main and ownership meta retained; exact validator scope checked')
 print('SOURCE CHECKS ONLY; browser layout, interactions and print pagination remain separate.')

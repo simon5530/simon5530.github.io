@@ -27,7 +27,11 @@ for path in tracked:
         text, count = re.subn(r'<a href="/(?:en/)?talks/ai-enterprise/">[^<]*</a>(?:，或 |, or )', '', expected.decode())
         assert count == 1
         expected = text.encode()
-    assert (ROOT/path).read_bytes() == expected, f'Unrelated public change: {path}'
+    actual = (ROOT/path).read_bytes()
+    if path in {'index.html', 'en/index.html'}:
+        actual, count = re.subn(rb'<div id="site-statistics"[^\n]*</div>\n<script src="/portfolio-counter.js" data-counter-site="simon5530" defer></script>\n', b'', actual)
+        assert count == 1
+    assert actual == expected, f'Unrelated public change: {path}'
 for path in ROOT.rglob('*.html'):
     if '.git' in path.parts:
         continue
