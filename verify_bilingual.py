@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
+from verify_refresh import normalize
 ROOT = Path(__file__).resolve().parent
 BASE = '7c63b478b79b2b9f29e0f09327534336a79be6c4'
 ORIGIN = 'https://simon5530.github.io'
@@ -65,12 +66,17 @@ for route in ['/resume/', '/en/resume/']:
     for fact in ['2025–2026', '2024–2025', '2021–2024', '2019–2021', '2015–2019', '90%']:
         assert fact in raw, (route, fact)
     assert '甲種職業安全衛生業務主管（2026）' in raw or 'Class A Occupational Safety and Health Affairs Manager (2026)' in raw
-    assert 'training certificates' in raw or '訓練證書' in raw
+    assert 'Training and professional certificates' in raw or '訓練與專業證書' in raw
     print('PASS qualification wording and biography date guards:', route)
 for route in ['/', '/en/', '/work/carbon-accounting-review/', '/en/work/carbon-accounting-review/']:
     raw = source(route)
-    assert '400+' in raw and '500+' not in raw and 'datetime="2026-12-10"' in raw, route
-    assert SKILL in raw, route
+    assert '600+' in raw and '400+' not in raw and 'datetime="2026-12-13"' in raw, route
+    assert 'across my two published ClawHub skills' in raw or '兩個 skills 在 ClawHub 累計' in raw, route
+    assert 'https://clawhub.ai/simon5530"' in raw, route
+    if 'work/carbon-accounting-review' in route:
+        assert SKILL in raw, route
+    else:
+        assert 'href="' + ('/en' if route == '/en/' else '') + '/work/carbon-accounting-review/"' in raw, route
     assert 'professional judgment' in raw or '專業判斷' in raw, route
     assert 'calculator' in raw or '計算器' in raw, route
     print('PASS dated downloads and review-scope guards:', route)
@@ -78,8 +84,8 @@ tracked = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', BASE],
 protected = [p for p in tracked if p.startswith('rallypaw/') or p in {
     'privacy/index.html', 'terms/index.html', 'style.css', 'gog/style.css', 'verify_rallypaw.py'}]
 for path in protected:
-    assert (ROOT / path).read_bytes() == old(path), path
-print(f'PASS {len(protected)} protected files byte-identical to published baseline')
+    assert normalize(path, (ROOT / path).read_bytes(), BASE) == old(path), path
+print(f'PASS {len(protected)} protected files unchanged except independently pinned, reviewed RallyPaw refresh')
 for path in tracked:
     if path == 'talks/ai-enterprise/index.html':
         assert not (ROOT / path).exists(), path

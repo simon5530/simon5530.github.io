@@ -1,3 +1,31 @@
+# Requested website refresh (2026-12-13)
+
+This revision updates both portfolio homepages and carbon-review case pages to
+**600+ total downloads across two published skills**, dated 2026-12-13. The
+requester’s dashboard screenshot showed 628; the public profile independently
+showed 628 on the same date: https://clawhub.ai/simon5530 . This is an aggregate,
+not Carbon Accounting Review alone, and does not describe the other skill’s use.
+
+Both resumes remove only the three specifically requested note paragraphs.
+Deloitte target-strategy wording is now 執行 / Implemented. Formal certificate
+titles and dates remain unchanged.
+
+RallyPaw has refreshed English and Traditional Chinese showcase pages, six
+metadata-stripped native simulator screenshots with synthetic data, and
+source-backed feature descriptions. Test-copy labels are retained; these images
+do not establish physical-device performance, release readiness or user results.
+The app remains in limited TestFlight testing, without a public download link.
+The mascot, existing app privacy/support HTML, root policies, Gog pages,
+portfolio styles and homepage-counter implementation remain unchanged.
+
+Run `python3 verify_refresh.py` plus all existing validators. The new exact-scope
+regression pins reviewed RallyPaw files/assets in `refresh-reviewed-assets.tsv`
+and applies only six explicit portfolio transformations. Historical talk-removal
+and counter oracles are retained, not disabled. Earlier records below apply to
+their original payloads and are superseded only within this explicit scope.
+Private operational evidence is not included in the public repository.
+
+---
 # Shared homepage counter (2026-12-11)
 
 The requester approved GoatCounter and public aggregate counts. Only / and /en/

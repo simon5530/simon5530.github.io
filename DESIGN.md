@@ -1,3 +1,21 @@
+# Current scoped refresh (2026-12-13)
+
+Keep the established portfolio design. Update dated two-skill aggregate downloads
+to 600+; remove only the three specified resume notes and change the Deloitte
+strategy verb to 執行 / Implemented. Retain formal credential names and dates.
+
+Expand only RallyPaw’s two homepages with a responsive native-screenshot gallery
+and six implemented feature highlights. Preserve the existing navy/lime identity
+and mascot. Append CSS scoped to `.showcase-page`; existing document rules and
+privacy/support HTML stay unchanged. Screens are synthetic simulator captures,
+not mockups, real-user results or proof of physical-device responsiveness.
+Website languages remain English and Traditional Chinese. No new analytics,
+forms, external fonts, dependencies, public download or release claims.
+
+Historical restrictions below are superseded only for this exact requested
+change, not for other content or protected files.
+
+---
 # Personal portfolio design: bilingual revision
 
 ## Compact checkpoint (2026-12-10)

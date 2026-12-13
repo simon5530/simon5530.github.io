@@ -1,3 +1,38 @@
+# Current requested refresh: local acceptance (2026-12-13)
+
+- PASS: verify_refresh.py, verify_site.py, verify_rallypaw.py, verify_bilingual.py,
+  verify_talk_removal.py, verify_counter.py, verify_counter.mjs (17 mocked cases),
+  and git diff --check. Six additional in-memory unauthorized-change probes were
+  rejected without modifying sources. Both original site/RallyPaw validators
+  remain unchanged. Historical oracles normalize only exact reviewed changes.
+- The two Game Center policies already published in task-start remote HEAD
+  07129f380a446cab26be37c792a9f9ccac9acb21 remain byte-identical. Older baseline
+  differences are not newly authorized policy edits. All other non-requested
+  public HTML/CSS/image/script files are preserved against task-start HEAD.
+- Download evidence: requester screenshot and independent public-profile readback
+  both show 628 on 2026-12-13. All four public download paragraphs explicitly
+  say two-skill aggregate 600+; no second-skill purpose or audience claim.
+- Parent reviewed all six synthetic native screenshot derivatives. Source/output
+  SHA256 and decoded RGB equality were independently checked. Metadata removed;
+  no crop, UI repaint, generated native screen, device frame or private identity.
+- Parent native Chromium: six portfolio routes at 390px and homepage/resume pairs
+  at 1280px had no horizontal overflow. RallyPaw en/zh-Hant at 320/390/768/1280px
+  had no horizontal overflow, with every image loaded. Both desktop/mobile
+  galleries and desktop portfolio/resume layouts were visually self-reviewed;
+  both directions of RallyPaw language navigation were clicked successfully.
+- Current native Letter print previews: both resumes are two pages; every page
+  directly reviewed, without clipping or stranded role headings. A4 is untested.
+- Preview request log contained no GoatCounter requests. Existing counter,
+  consent behavior and app/legal collection boundaries are unchanged. Gitleaks
+  found no secrets in the current tree or ten reachable historical commits.
+- These checks do not certify screen-reader behavior, linguistic perfection,
+  legal compliance, physical Watch responsiveness or Apple availability.
+  Publication completion requires exact Pages commit and anonymous HTTPS byte
+  readback of changed pages/assets. Private receipts stay outside public Git.
+
+Historical observations below apply to the earlier payloads only.
+
+---
 # Shared homepage counter (2026-12-11)
 
 The requester approved GoatCounter and public aggregate counts. Only / and /en/

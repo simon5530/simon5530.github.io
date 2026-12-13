@@ -3,6 +3,7 @@
 from pathlib import Path
 import re
 import subprocess
+from verify_refresh import normalize
 ROOT = Path(__file__).resolve().parent
 BASE = 'ea4228a55341e3356dc9c8808243590b2ae1bb5c'
 REMOVED = {'talks/ai-enterprise/index.html', 'en/talks/ai-enterprise/index.html'}
@@ -27,7 +28,7 @@ for path in tracked:
         text, count = re.subn(r'<a href="/(?:en/)?talks/ai-enterprise/">[^<]*</a>(?:，或 |, or )', '', expected.decode())
         assert count == 1
         expected = text.encode()
-    actual = (ROOT/path).read_bytes()
+    actual = normalize(path, (ROOT/path).read_bytes(), BASE)
     if path in {'index.html', 'en/index.html'}:
         actual, count = re.subn(rb'<div id="site-statistics"[^\n]*</div>\n<script src="/portfolio-counter.js" data-counter-site="simon5530" defer></script>\n', b'', actual)
         assert count == 1
@@ -38,4 +39,4 @@ for path in ROOT.rglob('*.html'):
     raw = path.read_text()
     assert 'talks/ai-enterprise' not in raw and 'talk-title' not in raw, path
     assert '個人變快' not in raw and 'Faster individuals.' not in raw, path
-print('PASS exact scoped removal: 2 deleted pages, 6 minimally edited pages; all other HTML/CSS/PNG bytes unchanged; zero live HTML references')
+print('PASS exact scoped removal: 2 deleted pages, 6 minimally edited pages; historical HTML/CSS/PNG oracle retained after exact refresh normalization; zero live HTML references')
