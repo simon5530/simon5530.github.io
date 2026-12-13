@@ -71,14 +71,14 @@ for route in ['/resume/', '/en/resume/']:
 for route in ['/', '/en/', '/work/carbon-accounting-review/', '/en/work/carbon-accounting-review/']:
     raw = source(route)
     assert '600+' in raw and '400+' not in raw and 'datetime="2026-12-13"' in raw, route
-    assert 'across my two published ClawHub skills' in raw or '兩個 skills 在 ClawHub 累計' in raw, route
+    assert '600+ total downloads on ClawHub' in raw or 'ClawHub 累計 600+ 次下載' in raw, route
     assert 'https://clawhub.ai/simon5530"' in raw, route
     if 'work/carbon-accounting-review' in route:
         assert SKILL in raw, route
+        assert 'professional judgment' in raw or '專業判斷' in raw, route
+        assert 'calculator' in raw or '計算器' in raw, route
     else:
         assert 'href="' + ('/en' if route == '/en/' else '') + '/work/carbon-accounting-review/"' in raw, route
-    assert 'professional judgment' in raw or '專業判斷' in raw, route
-    assert 'calculator' in raw or '計算器' in raw, route
     print('PASS dated downloads and review-scope guards:', route)
 tracked = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', BASE], cwd=ROOT, text=True).splitlines()
 protected = [p for p in tracked if p.startswith('rallypaw/') or p in {

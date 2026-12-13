@@ -1,3 +1,17 @@
+# Follow-up copy and role layout (2026-12-13, 19:58 request)
+
+Removed the homepage self-introduction prefix and exact requested review note
+in both languages. Simplified all four dated download paragraphs to ClawHub
+total downloads with the same profile source; 600+ is still the profile aggregate,
+not Carbon Accounting Review alone. Both homepages and resumes now separate
+Manager (2025–2026) and Senior Consultant (2024–2025) onto distinct lines and
+associate the department with Deloitte. No title, dates or credentials changed.
+
+Run `python3 verify_copy_revision.py` as well as the existing validators. It
+compares all 28 public files against published baseline 529a5fc and permits only
+the exact six-page replacements. Earlier records below remain historical.
+
+---
 # Requested website refresh (2026-12-13)
 
 This revision updates both portfolio homepages and carbon-review case pages to

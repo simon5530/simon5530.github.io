@@ -1,3 +1,15 @@
+# Follow-up copy/layout scope (2026-12-13, 19:58 request)
+
+Preserve the existing visual system and all CSS. Remove the specified homepage
+introduction prefix and note, simplify four download paragraphs, and separate
+the two Deloitte promotion roles with explicit line breaks. Department text
+belongs in the Deloitte company block on homepages and immediately below the
+company heading on resumes. Preserve role titles, dates and responsibilities.
+RallyPaw, policies, scripts, navigation and styles are outside this follow-up.
+This supersedes earlier wording only for the exact six-page transformation
+recorded by verify_copy_revision.py.
+
+---
 # Current scoped refresh (2026-12-13)
 
 Keep the established portfolio design. Update dated two-skill aggregate downloads

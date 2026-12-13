@@ -1,3 +1,25 @@
+# Follow-up copy/layout acceptance (2026-12-13, 19:58 request)
+
+- PASS: verify_copy_revision.py (28 public files against published 529a5fc;
+  six exact HTML transformations only), verify_refresh.py and all existing
+  site, RallyPaw, bilingual, talk-removal and counter validators; 17 mocked
+  counter cases; git diff --check. Both original site/RallyPaw validators unchanged.
+- Independent read-only source review found the six HTML changes in scope.
+  Two stale bilingual assertions were narrowed to the authorized copy revision;
+  retained case-page scope checks and exact historical byte oracles still pass.
+- Native Chromium checked six routes at 390 and 1280 CSS px (12 combinations):
+  no measured horizontal overflow. Both homepage experience blocks were visually
+  reviewed at both sizes, plus both mobile resume experience sections and an
+  uncropped mobile Chinese resume viewport. Roles render on separate lines.
+- No CSS, script, RallyPaw or app/legal asset changes. No new dependencies.
+  Fresh print pagination, exhaustive keyboard, screen-reader and linguistic
+  certification were not performed for this small copy revision.
+- Publication requires the exact Pages commit to build and anonymous HTTPS
+  readback matching all 28 public files; private receipts remain outside Git.
+
+Earlier evidence below applies to its original payload, not this follow-up.
+
+---
 # Current requested refresh: local acceptance (2026-12-13)
 
 - PASS: verify_refresh.py, verify_site.py, verify_rallypaw.py, verify_bilingual.py,

@@ -5,6 +5,7 @@ No new claim about users, effectiveness, certification or physical Watch perform
 """
 from pathlib import Path
 import hashlib, json, subprocess
+from verify_copy_revision import apply_copy
 ROOT = Path(__file__).resolve().parent
 BASE = '07129f380a446cab26be37c792a9f9ccac9acb21'
 CHANGES = json.loads(r'''{"index.html":[["400+ 次下載，截至 <time datetime=\"2026-12-10\">2026-12-10</time>；<a href=\"https://clawhub.ai/simon5530/skills/carbon-accounting-review\">ClawHub 公開統計</a>","我發布的兩個 skills 在 ClawHub 累計 600+ 次下載，截至 <time datetime=\"2026-12-13\">2026-12-13</time>；<a href=\"https://clawhub.ai/simon5530\">ClawHub 個人頁面</a>"]],"work/carbon-accounting-review/index.html":[["400+ 次下載，截至 <time datetime=\"2026-12-10\">2026-12-10</time>；<a href=\"https://clawhub.ai/simon5530/skills/carbon-accounting-review\">ClawHub 公開統計</a>","我發布的兩個 skills 在 ClawHub 累計 600+ 次下載，截至 <time datetime=\"2026-12-13\">2026-12-13</time>；<a href=\"https://clawhub.ai/simon5530\">ClawHub 個人頁面</a>"]],"en/index.html":[["400+ downloads as of <time datetime=\"2026-12-10\">10 Dec 2026</time>, <a href=\"https://clawhub.ai/simon5530/skills/carbon-accounting-review\">ClawHub public statistics</a>","600+ total downloads across my two published ClawHub skills, as of <time datetime=\"2026-12-13\">13 Dec 2026</time>; <a href=\"https://clawhub.ai/simon5530\">ClawHub profile</a>"]],"en/work/carbon-accounting-review/index.html":[["400+ downloads as of <time datetime=\"2026-12-10\">10 Dec 2026</time>, <a href=\"https://clawhub.ai/simon5530/skills/carbon-accounting-review\">ClawHub public statistics</a>","600+ total downloads across my two published ClawHub skills, as of <time datetime=\"2026-12-13\">13 Dec 2026</time>; <a href=\"https://clawhub.ai/simon5530\">ClawHub profile</a>"]],"resume/index.html":[["主導 Deloitte Taiwan 近期與淨零目標策略","執行 Deloitte Taiwan 近期與淨零目標策略"],["<p class=\"note\">以上為顧問支援與策略／稽核經驗，不表示本人簽發第三方查證聲明，亦非未來結果保證。</p>",""],["<p class=\"note\">數字限於過往特定工作經驗，不代表所有專案或未來 AI 導入的預期成效。</p>",""],["<p class=\"note\">DNV 項目為訓練證書，不宣稱為 ISO 認證的外部稽核員或由 ISO 組織核發的認證。</p>",""]],"en/resume/index.html":[["Led Deloitte Taiwan’s near-term and net-zero target strategies","Implemented Deloitte Taiwan’s near-term and net-zero target strategies"],["<p class=\"note\">These describe consulting support, strategy and audit experience, not personal issuance of third-party assurance statements or guaranteed future outcomes.</p>",""],["<p class=\"note\">Figures describe specific past work, not all projects or expected results from future AI implementations.</p>",""],["<p class=\"note\">The DNV items are training certificates, not ISO-certified external-auditor status or certifications issued by ISO.</p>",""]]}''')
@@ -19,7 +20,7 @@ def expected(path):
     for before, after in CHANGES[path]:
         assert value.count(before) == 1, (path, before)
         value = value.replace(before, after, 1)
-    return value.encode()
+    return apply_copy(path, value).encode()
 def load_manifest():
     rows = [line.split(None, 1) for line in (ROOT/'refresh-reviewed-assets.tsv').read_text().splitlines() if line and not line.startswith('#')]
     hashes = {path: digest for digest, path in rows}
