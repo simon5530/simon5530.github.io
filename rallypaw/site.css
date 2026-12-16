@@ -41,3 +41,21 @@ Illustration is approved brand art, not a native screenshot. */
 @media(max-width:900px){.showcase-page .screen-gallery{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}.showcase-page .watch-pair{gap:16px}.showcase-page .screen-card{padding:12px}.showcase-page .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.showcase-page .hero{padding-block:32px 40px}.showcase-page .hero .mascot{max-width:360px}.showcase-page .showcase-section{padding-block:36px}.showcase-page .screen-gallery{grid-template-columns:minmax(0,1fr);gap:28px}.showcase-page .phone-screen{width:min(100%,360px);justify-self:center;padding:18px}.showcase-page .choice-grid{grid-template-columns:minmax(0,1fr);gap:18px}.showcase-page .release-note{align-items:flex-start;flex-direction:column;gap:20px;margin-bottom:36px;padding:22px}}
 @media(max-width:440px){.showcase-page .watch-pair,.showcase-page .feature-grid{grid-template-columns:minmax(0,1fr)}.showcase-page .watch-screen{width:100%;max-width:360px;justify-self:center;padding:18px}.showcase-page .gesture-guide{padding-block:12px}.showcase-page .feature-grid{gap:28px}}
+
+/* 2026-12-16 release16 landing-page additions; document pages unchanged. */
+.showcase-page .owner-face{max-width:300px;margin:2rem auto}.showcase-page .owner-face img{width:100%;height:auto;display:block}
+.showcase-page .watch-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.showcase-page .phone-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.showcase-page .watch-gallery .screen-card,.showcase-page .phone-gallery .screen-card{width:100%;min-width:0}
+.showcase-page .release16-gestures{margin-top:28px}
+.showcase-page .release16-gestures ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.showcase-page .release16-gestures li{min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px}
+.showcase-page .release16-gestures strong,.showcase-page .release16-gestures span{display:block}
+.showcase-page .release16-gestures strong{color:var(--lime);margin-bottom:4px}
+.showcase-page .release16-gestures span{color:var(--muted)}
+.showcase-page .match-flow{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.showcase-page .match-flow>div{min-width:0}
+.showcase-page .match-flow p{margin-bottom:0}
+@media(max-width:1000px){.showcase-page .watch-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-page .phone-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-page .release16-gestures ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.showcase-page .watch-gallery{gap:16px}.showcase-page .phone-gallery{grid-template-columns:minmax(0,1fr);gap:28px}.showcase-page .phone-gallery .phone-screen{max-width:360px}.showcase-page .match-flow{gap:24px}}
+@media(max-width:440px){.showcase-page .watch-gallery{grid-template-columns:minmax(0,1fr);gap:24px}.showcase-page .release16-gestures ul{grid-template-columns:minmax(0,1fr);gap:10px}}
