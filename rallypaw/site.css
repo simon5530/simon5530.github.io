@@ -44,9 +44,9 @@ Illustration is approved brand art, not a native screenshot. */
 
 /* 2026-12-16 release16 landing-page additions; document pages unchanged. */
 .showcase-page .owner-face{max-width:300px;margin:2rem auto}.showcase-page .owner-face img{width:100%;height:auto;display:block}
-.showcase-page .watch-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
-@media(min-width:441px){.showcase-page .watch-gallery figcaption h3{min-block-size:2.7em}}
-.showcase-page .phone-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.showcase-page .watch-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;align-items:stretch}
+@media(min-width:441px){.showcase-page .watch-gallery figcaption h3,.showcase-page .phone-gallery figcaption h3{min-block-size:2.7em}}
+.showcase-page .phone-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:24px;align-items:stretch}
 .showcase-page .watch-gallery .screen-card,.showcase-page .phone-gallery .screen-card{width:100%;min-width:0}
 .showcase-page .release16-gestures{margin-top:28px}
 .showcase-page .release16-gestures ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
