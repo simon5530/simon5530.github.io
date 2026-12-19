@@ -19,7 +19,7 @@ class Page(HTMLParser):
         a = dict(attrs)
         assert tag not in {"iframe", "form", "input", "object", "embed"}, tag
         if tag == "script":
-            assert self.allow_counter and a == {"src": "/portfolio-counter.js", "data-counter-site": "simon5530", "defer": None}, a
+            assert self.allow_counter and a == {"src": "/portfolio-counter.js?v=20261219", "data-counter-site": "simon5530", "defer": None}, a
             self.scripts.append(a)
         assert not any(k.startswith("on") for k in a), "inline handler"
         if tag == "html": self.lang = a.get("lang")
@@ -35,7 +35,7 @@ class Page(HTMLParser):
         if tag == "img": assert all(k in a for k in ("alt", "width", "height"))
 
 def parse(path):
-    page = Page(allow_counter=path in {ROOT/"index.html", ROOT/"en/index.html"}); page.feed(path.read_text()); return page
+    page = Page(allow_counter=path in {ROOT/"index.html", ROOT/"en/index.html", ROOT/"rallypaw/index.html", ROOT/"rallypaw/zh-Hant/index.html"}); page.feed(path.read_text()); return page
 
 def local_target(page_path, link):
     u = urlsplit(link)
@@ -49,7 +49,7 @@ def local_target(page_path, link):
 
 for path in PAGES:
     text = path.read_text(); page = parse(path)
-    assert len(page.scripts) == (1 if path in {ROOT/"index.html", ROOT/"en/index.html"} else 0), path
+    assert len(page.scripts) == (1 if path in {ROOT/"index.html", ROOT/"en/index.html", ROOT/"rallypaw/index.html", ROOT/"rallypaw/zh-Hant/index.html"} else 0), path
     assert page.lang in {"zh-Hant", "en"}, path
     assert page.h1_count == 1, path
     assert len(page.ids) == len(set(page.ids)), path

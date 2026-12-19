@@ -1,3 +1,12 @@
+# Four-homepage shared counter (2026-12-19)
+
+The portfolio homepages `/` and `/en/` and RallyPaw homepages `/rallypaw/` and `/rallypaw/zh-Hant/` now share the existing GoatCounter `/portfolio-home` bucket and public footer total. The original 2026-12-11 total is retained; RallyPaw contributes only from this deployment, with no historical backfill. These are page views, not unique people. The two other RallyPaw privacy/support route pairs do not load the counter. No provider, credentials, account settings or per-page buckets were added.
+
+The same cookie/referrer/storage/query and GPC/DNT/automation/frame/preview protections remain. Both RallyPaw website-policy paragraphs now disclose this website-only counter, separately from unchanged optional in-app TelemetryDeck analytics. Counts can remain cached up to four hours.
+
+Run `node verify_counter.mjs`, `python3 verify_counter.py`, `python3 verify_site.py`, `python3 verify_rallypaw.py` and `python3 verify_app_store.py`. The maintained counter source oracle now pins published baseline049911f and permits only this exact expansion; the former Dec11 normalizer already failed on the subsequent authorized App Store CTA before this task and remains available in Git history. No unrelated historical content/media gate was silently redefined as passing.
+
+---
 # Follow-up copy and role layout (2026-12-13, 19:58 request)
 
 Removed the homepage self-introduction prefix and exact requested review note

@@ -1,4 +1,4 @@
-/* Shared homepage pageview counter. No cookies, local storage or third-party JavaScript. */
+/* Shared portfolio + RallyPaw homepage pageview counter. No cookies, local storage or third-party JavaScript. */
 (() => {
   'use strict';
   const script = document.currentScript;
@@ -10,14 +10,14 @@
     output.textContent = unavailable;
     return;
   }
-  // No requests from previews, child pages, frames, or automated verification.
+  // Only the four authorized homepages; no preview, child-page, frame or automated requests.
   if (location.hostname !== 'simon5530.github.io' ||
-      !['/', '/en/'].includes(location.pathname) || window.self !== window.top || navigator.webdriver) {
+      !['/', '/en/', '/rallypaw/', '/rallypaw/zh-Hant/'].includes(location.pathname) || window.self !== window.top || navigator.webdriver) {
     output.textContent = document.documentElement.lang === 'en' ? 'Preview — not counted' : '預覽不計數';
     return;
   }
   const base = 'https://' + site + '.goatcounter.com';
-  const path = '/portfolio-home'; // One shared bucket for the two homepages only.
+  const path = '/portfolio-home'; // Keep the existing shared bucket and historical total; four homepages only.
   const showCount = async () => {
     try {
       const response = await fetch(base + '/counter/' + encodeURIComponent(path) + '.json', {
@@ -35,7 +35,7 @@
     if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
     // No cookies, storage, referrer, query parameters, screen dimensions or page titles.
     // ns=1 requests pageviews without session deduplication; not unique-person counts.
-    const url = base + '/count?' + new URLSearchParams({p: path, t: 'Portfolio homepages', ns: '1', rnd: String(Math.random())});
+    const url = base + '/count?' + new URLSearchParams({p: path, t: 'Portfolio + RallyPaw homepages', ns: '1', rnd: String(Math.random())});
     fetch(url, {mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true}).catch(() => {});
   };
   if (document.visibilityState === 'prerender' || document.visibilityState === 'hidden') {

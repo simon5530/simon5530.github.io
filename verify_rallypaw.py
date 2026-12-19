@@ -6,11 +6,14 @@ import re
 ROOT=Path(__file__).resolve().parent
 SITE=ROOT/'rallypaw'
 class Page(HTMLParser):
- def __init__(self):
-  super().__init__(); self.links=[]; self.ids=[]; self.h1=0
+ def __init__(self, allow_counter=False):
+  super().__init__(); self.links=[]; self.ids=[]; self.h1=0; self.allow_counter=allow_counter; self.scripts=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  assert tag not in {'script','iframe','form','input'},tag
+  assert tag not in {'iframe','form','input'},tag
+  if tag=='script':
+   assert self.allow_counter and a=={'src':'/portfolio-counter.js?v=20261219','data-counter-site':'simon5530','defer':None},a
+   self.scripts.append(a)
   assert not any(k.startswith('on') for k in a),'handler'
   self.h1+=tag=='h1'
   if 'id' in a:self.ids.append(a['id'])
@@ -18,7 +21,8 @@ class Page(HTMLParser):
    if k in a:self.links.append(a[k])
 pages=list(SITE.rglob('*.html'));assert len(pages)==6
 for p in pages:
- t=p.read_text(); a=Page();a.feed(t)
+ t=p.read_text(); a=Page(allow_counter=p in {SITE/'index.html',SITE/'zh-Hant/index.html'});a.feed(t)
+ assert len(a.scripts)==(1 if a.allow_counter else 0),p
  assert a.h1==1 and len(a.ids)==len(set(a.ids)),p
  assert 'viewport' in t and 'index,follow' in t,p
  assert 'Unpublished draft' not in t and '未發布草稿' not in t,p
@@ -34,8 +38,8 @@ for p in pages:
   if target.is_dir():target=target/'index.html'
   assert target.is_file(),(p,link)
   if u.fragment:
-   b=Page();b.feed(target.read_text());assert unquote(u.fragment) in b.ids,(p,link)
- print('PASS',p.relative_to(ROOT),'structure, local links, anchors, no active collection')
+   b=Page(allow_counter=target in {SITE/'index.html',SITE/'zh-Hant/index.html'});b.feed(target.read_text());assert unquote(u.fragment) in b.ids,(p,link)
+ print('PASS',p.relative_to(ROOT),'structure, local links, anchors, exact homepage-only counter allowance')
 css=(SITE/'site.css').read_text()
 defs=dict(re.findall(r'(--[\w-]+)\s*:\s*([^;}]+)',css))
 refs=set(re.findall(r'var\((--[\w-]+)\)',css));assert refs<=defs.keys(),refs-defs.keys()

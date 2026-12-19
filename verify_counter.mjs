@@ -12,9 +12,11 @@ async function run(opts={}) {
  return {calls,pixels,out,document,listeners};
 }
 let n=0;
-const zh=await run({lang:'zh-Hant'}),en=await run({path:'/en/'});
-assert.equal(zh.pixels[0].split('&rnd=')[0],en.pixels[0].split('&rnd=')[0]);assert.equal(zh.out.textContent,'1,234');n++;
-for(const opts of [{host:'127.0.0.1'},{host:'preview.example.com'},{path:'/rallypaw/'},{path:'/resume/'},{bot:true},{frame:true}]){let r=await run(opts);assert.equal(r.calls.length,0);assert.equal(r.pixels.length,0);n++;}
+const routes=['/','/en/','/rallypaw/','/rallypaw/zh-Hant/'];
+const en=await run({path:'/en/'});
+for(const path of routes){const r=await run({path,lang:path==='/en/'||path==='/rallypaw/'?'en':'zh-Hant'});assert.equal(r.pixels.length,1);assert.equal(r.calls.length,1);assert.equal(r.pixels[0].split('&rnd=')[0],en.pixels[0].split('&rnd=')[0]);assert.equal(r.out.textContent,'1,234');assert.equal(new URL(r.pixels[0]).searchParams.get('p'),'/portfolio-home');n++;
+ for(const privacy of [{gpc:true},{dnt:true}]){const privateView=await run({path,...privacy});assert.equal(privateView.pixels.length,0);assert.equal(privateView.out.textContent,'1,234');n++;}}
+for(const opts of [{host:'127.0.0.1'},{host:'preview.example.com'},{path:'/resume/'},{path:'/en/resume/'},{path:'/rallypaw/support/'},{path:'/rallypaw/privacy/'},{path:'/rallypaw/zh-Hant/support/'},{path:'/rallypaw/zh-Hant/privacy/'},{path:'/rallypaw/other/'},{path:'/rallypaw'},{bot:true},{frame:true}]){let r=await run(opts);assert.equal(r.calls.length,0);assert.equal(r.pixels.length,0);n++;}
 assert.equal((await run({gpc:true})).pixels.length,0);n++;
 assert.equal((await run({dnt:true})).pixels.length,0);n++;
 assert.equal((await run({fail:true,lang:'zh-Hant'})).out.textContent,'暫時無法取得');n++;
